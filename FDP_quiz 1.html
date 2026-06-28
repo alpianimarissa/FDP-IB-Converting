@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detective Paw-some: 40 Secret Vault Codes Quiz!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Quicksand -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- KaTeX for beautiful math equations -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <!-- FontAwesome for Studygram Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        brand: ['Fredoka', 'sans-serif'],
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        paw: {
+                            pastelPink: '#FFF0F5',
+                            cream: '#FFFDD0',
+                            coral: '#FF7F50',
+                            sky: '#E0F7FA',
+                            navy: '#1A237E',
+                            mint: '#E8F5E9',
+                            gold: '#FFD700'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .katex {
+            font-size: 1.25em !important;
+            font-weight: 600 !important;
+            color: #1A237E;
+        }
+        .float-soft {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-paw-pastelPink via-white to-paw-sky min-h-screen font-sans text-slate-800 flex flex-col justify-between overflow-x-hidden">
+
+    <!-- HEADER NAVIGATION -->
+    <header class="bg-white/90 backdrop-blur-md border-b-2 border-paw-coral/20 sticky top-0 z-50 py-4 px-4 md:px-8 shadow-sm">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-4xl float-soft">🕵️‍♂️</span>
+                <div>
+                    <h1 class="font-brand text-xl md:text-2xl text-paw-navy tracking-wide flex items-center gap-2">
+                        Detective Paw-some Quiz! 🐾
+                    </h1>
+                    <p class="text-xs text-slate-500 font-medium mt-0.5">Solve 40 Equivalence Codes to Unlock the Treat Vault</p>
+                </div>
+            </div>
+            
+            <!-- Cookie & Score Live Tracker -->
+            <div class="flex items-center gap-4">
+                <div class="bg-white px-4 py-2 rounded-full border border-paw-coral/30 flex items-center gap-2 text-sm font-bold shadow-sm">
+                    <span class="text-paw-coral"><i class="fa-solid fa-cookie"></i> Treats Earned:</span>
+                    <span id="cookie-count" class="text-lg text-amber-600">0</span>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-full text-sm font-bold text-emerald-700 shadow-sm">
+                    ✨ Score: <span id="score-val">0</span>/400
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENT BODY LAYOUT -->
+    <div class="max-w-4xl w-full mx-auto flex-grow flex flex-col p-4 md:p-6 justify-center">
+        
+        <!-- MAIN QUIZ CONTAINER -->
+        <main id="quiz-main-card" class="w-full bg-white rounded-3xl border-4 border-white shadow-xl p-6 md:p-10 flex flex-col justify-between min-h-[500px] relative transition-all duration-300">
+            
+            <!-- START SCREEN -->
+            <div id="start-screen" class="space-y-6 text-center py-8">
+                <div class="text-6xl float-soft">🐶🐱</div>
+                <h2 class="font-brand text-3xl md:text-5xl text-paw-navy">Grand Vault Mission Activated!</h2>
+                <p class="text-slate-600 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+                    Welcome, Cadet Detective! The grand vault containing gourmet cookies for our stray puppy and kitten friends is locked behind <b>40 mathematical code scrambles</b>. Help Agent Kiko & Milo unlock them all!
+                </p>
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 max-w-md mx-auto text-sm text-slate-600 space-y-2">
+                    <p class="font-bold text-amber-900"><i class="fa-solid fa-shuffle mr-1.5"></i> Anti-Cheat Logic Loaded:</p>
+                    <p>All questions have been loaded and option layouts will be dynamically shuffled on every single playthrough!</p>
+                </div>
+                <button onclick="startQuiz()" class="bg-paw-coral hover:bg-orange-600 text-white font-brand text-lg py-4 px-10 rounded-2xl shadow-lg transition duration-200 transform hover:scale-105">
+                    Start Detective Mission! <i class="fa-solid fa-play ml-2"></i>
+                </button>
+            </div>
+
+            <!-- ACTIVE QUIZ PLAY SCREEN (Hidden by default) -->
+            <div id="play-screen" class="hidden space-y-6">
+                <!-- Progress bar -->
+                <div class="w-full bg-slate-100 rounded-full h-3">
+                    <div id="quiz-progress-bar" class="bg-paw-coral h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between items-center text-xs text-slate-400 font-bold uppercase tracking-wider">
+                    <span id="question-index-label">Question 1 of 40</span>
+                    <span id="concept-tag-label" class="bg-paw-sky text-cyan-800 px-2.5 py-1 rounded-full">Primary Conversion</span>
+                </div>
+
+                <!-- Mascot Talk bubble -->
+                <div class="flex items-start gap-4 bg-paw-pastelPink/50 p-4 rounded-2xl border border-paw-coral/10">
+                    <span id="mascot-avatar" class="text-4xl float-soft">🐱</span>
+                    <div class="space-y-1">
+                        <h4 id="mascot-name" class="font-brand text-paw-navy text-sm">Agent Kiko</h4>
+                        <p id="mascot-clue-text" class="text-xs md:text-sm text-slate-600 font-medium italic">"Use your sharp eyes to decode this secret vault combination!"</p>
+                    </div>
+                </div>
+
+                <!-- Question Text -->
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                    <h3 id="question-text" class="text-base md:text-lg font-semibold text-slate-800 leading-relaxed">Loading Question...</h3>
+                </div>
+
+                <!-- Options -->
+                <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Buttons will be dynamically injected here -->
+                </div>
+
+                <!-- Interactive Hint & Helper Controls -->
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-2">
+                    <button id="hint-btn" onclick="toggleHint()" class="w-full sm:w-auto text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 px-4 py-2.5 rounded-xl border border-amber-200 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500 animate-pulse"></i> Need a Detective Clue?
+                    </button>
+                    <div id="hint-bubble" class="hidden text-xs text-slate-500 bg-amber-50 border border-amber-200 px-4 py-2.5 rounded-xl flex-grow text-center animate-fade-in"></div>
+                </div>
+
+                <!-- Rationale Box (Hidden until answer selected) -->
+                <div id="rationale-box" class="hidden p-4 rounded-xl text-sm font-bold">
+                    <!-- Injected rationale feedback -->
+                </div>
+
+                <!-- Next Control -->
+                <div class="flex justify-end pt-4 border-t border-slate-100">
+                    <button id="next-question-btn" onclick="nextQuestion()" disabled class="bg-slate-200 text-slate-400 cursor-not-allowed font-brand py-3 px-8 rounded-2xl shadow-sm transition duration-200 flex items-center gap-2">
+                        Next Code Lock <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- RESULT & CERTIFICATE SCREEN -->
+            <div id="result-screen" class="hidden text-center space-y-6 py-6">
+                <div class="text-6xl animate-bounce">🏆</div>
+                <h3 class="font-brand text-2xl md:text-3xl text-paw-navy">Mission Completed! Vault Safely Opened!</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-xl mx-auto my-6">
+                    <div class="bg-paw-pastelPink p-4 rounded-2xl border border-paw-coral/20">
+                        <span class="text-2xl">🎖️</span>
+                        <h5 class="text-xs text-slate-500 font-bold uppercase mt-1">Final Score</h5>
+                        <p id="final-score" class="text-2xl font-bold text-paw-navy">0/400</p>
+                    </div>
+                    <div class="bg-paw-cream p-4 rounded-2xl border border-amber-200">
+                        <span class="text-2xl">🍪</span>
+                        <h5 class="text-xs text-slate-500 font-bold uppercase mt-1">Total Treats</h5>
+                        <p id="final-cookies" class="text-2xl font-bold text-amber-600">0 Treats</p>
+                    </div>
+                    <div class="bg-paw-mint p-4 rounded-2xl border border-emerald-200">
+                        <span class="text-2xl">🎯</span>
+                        <h5 class="text-xs text-slate-500 font-bold uppercase mt-1">Accuracy</h5>
+                        <p id="final-accuracy" class="text-2xl font-bold text-emerald-800">0%</p>
+                    </div>
+                </div>
+
+                <!-- Certificate Block -->
+                <div class="bg-amber-50 p-6 rounded-2xl border-2 border-amber-300 max-w-md mx-auto space-y-4">
+                    <h4 class="font-brand text-lg text-amber-800">Elite Detective Achievement Award</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Enter your full detective name below to print your official certificate verifying your outstanding victory!</p>
+                    <input type="text" id="student-name-input" class="w-full text-center p-2.5 rounded-xl border border-amber-300 font-brand text-lg text-amber-900 focus:outline-none focus:ring-2 focus:ring-paw-coral bg-white" placeholder="[Type Your Name Here]">
+                    <button onclick="printQuizCertificate()" class="w-full bg-paw-navy hover:bg-blue-900 text-white font-brand py-3 px-6 rounded-xl flex items-center justify-center gap-2 shadow-md transition">
+                        <i class="fa-solid fa-print"></i> Print Achievement Certificate
+                    </button>
+                </div>
+
+                <div class="pt-4">
+                    <button onclick="resetQuiz()" class="text-sm font-bold text-slate-500 hover:text-paw-coral transition">
+                        <i class="fa-solid fa-rotate-left mr-1.5"></i> Restart Mission From Scratch
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- SOUND ENGINE & QUIZ LOGIC -->
+    <script>
+        // Quiz Questions Database (40 Comprehensive Questions)
+        const QUESTIONS_DB = [
+            {
+                id: 1,
+                tag: "Fractions to Decimals",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "The denominator is 10. This indicates exactly one digit behind the decimal point!",
+                question: "Convert the fraction $P = \\frac{3}{10}$ into its equivalent decimal form.",
+                options: [
+                    { text: "0.3", isCorrect: true, rationale: "Tenths are represented by a single digit after the decimal point. Therefore, $\\frac{3}{10} = 0.3$." },
+                    { text: "0.03", isCorrect: false, rationale: "0.03 is equal to three hundredths ($\\frac{3}{100}$)." },
+                    { text: "3.0", isCorrect: false, rationale: "3.0 represents three wholes, which is much larger than $\\frac{3}{10}$." },
+                    { text: "0.33", isCorrect: false, rationale: "0.33 is approximately one-third ($\\frac{1}{3}$), not three-tenths." }
+                ],
+                hint: "Think of three parts out of ten!"
+            },
+            {
+                id: 2,
+                tag: "Decimals to Percents",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Move the decimal point two positions to the right to generate the percent equivalent!",
+                question: "The safe terminal shows a reading of $0.45$. What is this value expressed as a percentage?",
+                options: [
+                    { text: "45%", isCorrect: true, rationale: "0.45 represents forty-five hundredths, which is exactly $45\\%$." },
+                    { text: "4.5%", isCorrect: false, rationale: "4.5% is equal to $0.045$, which is ten times smaller." },
+                    { text: "0.45%", isCorrect: false, rationale: "0.45% is extremely small, equal to $0.0045$." },
+                    { text: "450%", isCorrect: false, rationale: "450% stands for four and a half whole items ($4.5$)." }
+                ],
+                hint: "Forty-five out of one hundred."
+            },
+            {
+                id: 3,
+                tag: "Percents to Fractions",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "Write the percentage over 100, then simplify by dividing both sides by their greatest common factor (20)!",
+                question: "Help Kiko simplify $60\\%$ into its simplest fractional form.",
+                options: [
+                    { text: "$\\frac{3}{5}$", isCorrect: true, rationale: "$60\\% = \\frac{60}{100}$. Dividing both by 20 gives the simplest form, which is $\\frac{3}{5}$." },
+                    { text: "$\\frac{6}{10}$", isCorrect: false, rationale: "While $\\frac{6}{10}$ is equivalent to 60%, it is not fully simplified." },
+                    { text: "$\\frac{2}{3}$", isCorrect: false, rationale: "$\\frac{2}{3}$ is about $66.7\\%$, not $60\\%$." },
+                    { text: "$\\frac{1}{6}$", isCorrect: false, rationale: "$\\frac{1}{6}$ represents about $16.7\\%$." }
+                ],
+                hint: "Divide both 60 and 100 by 20!"
+            },
+            {
+                id: 4,
+                tag: "Fractions to Decimals",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Milo divided a treat bag into two equal halves. How is half written as a decimal?",
+                question: "Milo finished $\\frac{1}{2}$ of his dinner bowl. What is the decimal representation of this fraction?",
+                options: [
+                    { text: "0.5", isCorrect: true, rationale: "One-half ($\\frac{1}{2}$) is equivalent to $\\frac{5}{10}$, which is written as 0.5." },
+                    { text: "0.2", isCorrect: false, rationale: "0.2 is equal to $\\frac{2}{10} = \\frac{1}{5}$, which is one-fifth." },
+                    { text: "0.05", isCorrect: false, rationale: "0.05 is five hundredths ($\\frac{5}{100}$)." },
+                    { text: "1.2", isCorrect: false, rationale: "1.2 is larger than one whole food bowl." }
+                ],
+                hint: "Half of a whole is five-tenths!"
+            },
+            {
+                id: 5,
+                tag: "Decimals to Percents",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "Be careful with leading zeros! Jump the decimal point two spaces to the right.",
+                question: "The percentage representation of the decimal value $0.08$ is:",
+                options: [
+                    { text: "8%", isCorrect: true, rationale: "$0.08$ is eight hundredths, which translates directly to $8\\%$." },
+                    { text: "80%", isCorrect: false, rationale: "80% is equivalent to $0.8$ or $0.80$." },
+                    { text: "0.8%", isCorrect: false, rationale: "0.8% is equal to $0.008$." },
+                    { text: "800%", isCorrect: false, rationale: "800% is equal to eight whole items." }
+                ],
+                hint: "This is eight parts out of one hundred!"
+            },
+            {
+                id: 6,
+                tag: "Mixed Fractions",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Let the whole number stand tall in front of the decimal point!",
+                question: "Convert the mixed fraction $2 \\frac{5}{10}$ into its decimal equivalent.",
+                options: [
+                    { text: "2.5", isCorrect: true, rationale: "The whole number 2 goes before the point, and $\\frac{5}{10}$ becomes .5. Together they make 2.5." },
+                    { text: "2.05", isCorrect: false, rationale: "2.05 represents two and five hundredths ($2 \\frac{5}{100}$)." },
+                    { text: "25.0", isCorrect: false, rationale: "25.0 represents twenty-five wholes, not two and a half." },
+                    { text: "0.25", isCorrect: false, rationale: "0.25 is less than one whole, but we have two wholes!" }
+                ],
+                hint: "Two wholes plus five tenths!"
+            },
+            {
+                id: 7,
+                tag: "Fractions to Decimals",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "Multiply both the numerator and denominator by 2 to turn the denominator into tenths!",
+                question: "Level 7 lock requires the decimal value of the fraction $\\frac{4}{5}$. What is it?",
+                options: [
+                    { text: "0.8", isCorrect: true, rationale: "Multiply top and bottom by 2 to get $\\frac{8}{10}$, which is written as 0.8." },
+                    { text: "0.4", isCorrect: false, rationale: "0.4 is equal to $\\frac{4}{10}$ which simplifies to $\\frac{2}{5}$." },
+                    { text: "0.45", isCorrect: false, rationale: "0.45 is $\\frac{45}{100}$ or $\\frac{9}{20}$." },
+                    { text: "0.08", isCorrect: false, rationale: "0.08 is eight hundredths." }
+                ],
+                hint: "Turn the bottom into a 10!"
+            },
+            {
+                id: 8,
+                tag: "Decimals to Fractions",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "0.75 means 75 hundredths. Divide both numerator and denominator by 25 to simplify!",
+                question: "Which of these fractions is the simplest equivalent of the decimal $0.75$?",
+                options: [
+                    { text: "$\\frac{3}{4}$", isCorrect: true, rationale: "75 hundredths ($\\frac{75}{100}$) simplified by dividing both parts by 25 is $\\frac{3}{4}$." },
+                    { text: "$\\frac{7}{5}$", isCorrect: false, rationale: "$\\frac{7}{5}$ is an improper fraction equal to 1.4." },
+                    { text: "$\\frac{75}{10}$", isCorrect: false, rationale: "$\\frac{75}{10}$ is equal to 7.5, not 0.75." },
+                    { text: "$\\frac{1}{4}$", isCorrect: false, rationale: "$\\frac{1}{4}$ is equal to 0.25." }
+                ],
+                hint: "Three quarters of a whole cookie!"
+            },
+            {
+                id: 9,
+                tag: "Percents to Fractions",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "Remember: 'Percent' literally means 'out of one hundred'!",
+                question: "At the shelter, $15\\%$ of the cats wear ribbons. Write this percentage as a fraction out of 100.",
+                options: [
+                    { text: "$\\frac{15}{100}$", isCorrect: true, rationale: "Percent simply means per hundred, so $15\\%$ translates to $\\frac{15}{100}$." },
+                    { text: "$\\frac{15}{10}$", isCorrect: false, rationale: "$\\frac{15}{10}$ is equal to 1.5, not 15%." },
+                    { text: "$\\frac{1.5}{100}$", isCorrect: false, rationale: "This represents 1.5%, which is ten times smaller." },
+                    { text: "$\\frac{15}{1000}$", isCorrect: false, rationale: "This represents 1.5% as well." }
+                ],
+                hint: "Put the number 15 over a denominator of 100."
+            },
+            {
+                id: 10,
+                tag: "Fractions to Percents",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Multiply the denominator 20 by 5 to reach 100. Multiply the numerator by 5 as well!",
+                question: "$\\frac{7}{20}$ of the pet kibble inventory is used. What percentage does this represent?",
+                options: [
+                    { text: "35%", isCorrect: true, rationale: "$\\frac{7 \\times 5}{20 \\times 5} = \\frac{35}{100}$, which is exactly $35\\%$." },
+                    { text: "7%", isCorrect: false, rationale: "7% represents $\\frac{7}{100}$." },
+                    { text: "70%", isCorrect: false, rationale: "70% is equivalent to $\\frac{14}{20}$." },
+                    { text: "14%", isCorrect: false, rationale: "14% represents $\\frac{14}{100}$." }
+                ],
+                hint: "Make the denominator 100 first!"
+            },
+            {
+                id: 11,
+                tag: "Decimals to Fractions",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "Focus on the decimal part: .4 is four tenths. Simplify it!",
+                question: "Milo's puppy weights scale shows 12.4 kg. Convert the decimal part .4 into its simplest fraction.",
+                options: [
+                    { text: "$\\frac{2}{5}$", isCorrect: true, rationale: "Four tenths ($\\frac{4}{10}$) simplified by dividing both sides by 2 is $\\frac{2}{5}$." },
+                    { text: "$\\frac{4}{10}$", isCorrect: false, rationale: "This is correct, but it is not in its simplest form." },
+                    { text: "$\\frac{1}{4}$", isCorrect: false, rationale: "$\\frac{1}{4}$ is equivalent to 0.25." },
+                    { text: "$\\frac{4}{5}$", isCorrect: false, rationale: "$\\frac{4}{5}$ is equivalent to 0.8." }
+                ],
+                hint: "Divide both parts of 4/10 by 2!"
+            },
+            {
+                id: 12,
+                tag: "Fractions to Decimals",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Since the denominator is 100, prepare two digits behind the decimal point.",
+                question: "Kiko shared $\\frac{65}{100}$ of his cookies. What is the decimal representation of this share?",
+                options: [
+                    { text: "0.65", isCorrect: true, rationale: "A fraction out of one hundred requires two decimal digits, which gives 0.65." },
+                    { text: "6.5", isCorrect: false, rationale: "6.5 is six whole items and a half, far larger than 0.65." },
+                    { text: "0.065", isCorrect: false, rationale: "0.065 represents sixty-five thousandths." },
+                    { text: "65.0", isCorrect: false, rationale: "65.0 indicates sixty-five whole bags." }
+                ],
+                hint: "Write 65 directly after the decimal point!"
+            },
+            {
+                id: 13,
+                tag: "Mixed Fractions",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "We know that three-quarters (3/4) is equal to 0.75. Add the whole number 1 in front!",
+                question: "Convert the mixed fraction $1 \\frac{3}{4}$ into its decimal form.",
+                options: [
+                    { text: "1.75", isCorrect: true, rationale: "One whole is 1.0, and $\\frac{3}{4}$ is 0.75. Summing them together gives 1.75." },
+                    { text: "1.34", isCorrect: false, rationale: "This simply squishes the numbers together without conversion, which is mathematically incorrect." },
+                    { text: "1.3", isCorrect: false, rationale: "1.3 is equivalent to $1 \\frac{3}{10}$." },
+                    { text: "0.75", isCorrect: false, rationale: "This is missing the whole number 1." }
+                ],
+                hint: "One whole plus three quarters in decimal format."
+            },
+            {
+                id: 14,
+                tag: "Percents to Decimals",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Write the percentage as a fraction out of 100, then convert to its decimal representation.",
+                question: "Milo's puppy food has a protein level of $30\\%$. What is its decimal equivalent?",
+                options: [
+                    { text: "0.3", isCorrect: true, rationale: "$30\\% = \\frac{30}{100} = \\frac{3}{10}$, which is written as 0.3." },
+                    { text: "0.03", isCorrect: false, rationale: "0.03 is equivalent to 3%, not 30%." },
+                    { text: "3.0", isCorrect: false, rationale: "3.0 indicates three wholes (300%)." },
+                    { text: "0.33", isCorrect: false, rationale: "0.33 represents approximately 33.3%." }
+                ],
+                hint: "Thirty hundredths simplified is three tenths."
+            },
+            {
+                id: 15,
+                tag: "Fractions to Decimals",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "The numerator has only one digit, but the denominator is 100. Add a placeholder zero!",
+                question: "Convert the fraction $\\frac{9}{100}$ into its decimal representation.",
+                options: [
+                    { text: "0.09", isCorrect: true, rationale: "Nine hundredths requires two digits after the decimal point, which is written as 0.09." },
+                    { text: "0.9", isCorrect: false, rationale: "0.9 represents nine tenths ($\\frac{9}{10}$)." },
+                    { text: "9.0", isCorrect: false, rationale: "9.0 stands for nine whole items." },
+                    { text: "0.009", isCorrect: false, rationale: "0.009 is nine thousandths." }
+                ],
+                hint: "Use a zero placeholder right after the decimal point!"
+            },
+            {
+                id: 16,
+                tag: "Percents to Fractions",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Write 95 over 100 and simplify by dividing both numbers by 5.",
+                question: "Milo cracked a lock with an accuracy of $95\\%$. What is this value as a simplified fraction?",
+                options: [
+                    { text: "$\\frac{19}{20}$", isCorrect: true, rationale: "$95\\% = \\frac{95}{100}$. Dividing both the top and bottom by 5 gives the simplest form: $\\frac{19}{20}$." },
+                    { text: "$\\frac{95}{100}$", isCorrect: false, rationale: "This is correct but it has not been fully simplified." },
+                    { text: "$\\frac{9}{10}$", isCorrect: false, rationale: "$\\frac{9}{10}$ is equivalent to 90%." },
+                    { text: "$\\frac{3}{4}$", isCorrect: false, rationale: "$\\frac{3}{4}$ is equivalent to 75%." }
+                ],
+                hint: "Both numerator and denominator end with 5 or 0, so they can be divided by 5!"
+            },
+            {
+                id: 17,
+                tag: "Decimals to Percents",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "Slide the decimal point two places to the right. The remaining digit stays behind the point!",
+                question: "Convert the decimal value $0.125$ into its percent form.",
+                options: [
+                    { text: "12.5%", isCorrect: true, rationale: "$0.125 \\times 100\\%$ equals $12.5\\%$." },
+                    { text: "1.25%", isCorrect: false, rationale: "1.25% is equivalent to $0.0125$." },
+                    { text: "125%", isCorrect: false, rationale: "125% represents one whole and a quarter ($1.25$)." },
+                    { text: "0.125%", isCorrect: false, rationale: "This is a tiny fraction of a percent." }
+                ],
+                hint: "Slide the decimal point past the 1 and the 2."
+            },
+            {
+                id: 18,
+                tag: "Fractions to Decimals",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "The denominator is 50. Multiply both parts by 2 to turn it into a fraction over 100!",
+                question: "Milo walked $\\frac{13}{50}$ of a mile. What is this distance in decimal form?",
+                options: [
+                    { text: "0.26", isCorrect: true, rationale: "$\\frac{13 \\times 2}{50 \\times 2} = \\frac{26}{100}$, which translates to 0.26." },
+                    { text: "0.13", isCorrect: false, rationale: "0.13 is equivalent to $\\frac{13}{100}$." },
+                    { text: "0.52", isCorrect: false, rationale: "0.52 is equivalent to $\\frac{26}{50}$." },
+                    { text: "1.3", isCorrect: false, rationale: "1.3 represents one whole and three tenths." }
+                ],
+                hint: "Double the number 13 and write it as a hundredth!"
+            },
+            {
+                id: 19,
+                tag: "Fractions to Percents",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "The fraction is 2/10. Multiply both numbers by 10 to get a denominator of 100!",
+                question: "Out of 10 rescue kittens, 2 have spots. What percentage of the kittens have spots?",
+                options: [
+                    { text: "20%", isCorrect: true, rationale: "$\\frac{2}{10} = \\frac{20}{100}$, which represents exactly $20\\%$." },
+                    { text: "2%", isCorrect: false, rationale: "2% represents only 2 out of 100 kittens." },
+                    { text: "50%", isCorrect: false, rationale: "50% represents half of the kittens (5 out of 10)." },
+                    { text: "10%", isCorrect: false, rationale: "10% represents 1 kitten out of 10." }
+                ],
+                hint: "Two out of ten is the same as twenty out of one hundred."
+            },
+            {
+                id: 20,
+                tag: "Mixed Fractions",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "The denominator is 100, which means we need two decimal digits for the fractional part.",
+                question: "Convert the mixed fraction $3 \\frac{7}{100}$ into its decimal equivalent.",
+                options: [
+                    { text: "3.07", isCorrect: true, rationale: "The 3 goes before the decimal, and $\\frac{7}{100}$ is written as .07. Together they make 3.07." },
+                    { text: "3.7", isCorrect: false, rationale: "3.7 represents three and seven tenths ($3 \\frac{7}{10}$)." },
+                    { text: "37.0", isCorrect: false, rationale: "37.0 indicates thirty-seven wholes." },
+                    { text: "0.37", isCorrect: false, rationale: "This is less than one, missing the whole number 3." }
+                ],
+                hint: "Make sure you include a zero placeholder in the tenths place!"
+            },
+            {
+                id: 21,
+                tag: "Decimals to Fractions",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "0.02 is two hundredths. Divide both the top and bottom by 2 to simplify!",
+                question: "What is the simplest equivalent fraction of the decimal value $0.02$?",
+                options: [
+                    { text: "$\\frac{1}{50}$", isCorrect: true, rationale: "Two hundredths ($\\frac{2}{100}$) simplified by dividing both sides by 2 is $\\frac{1}{50}$." },
+                    { text: "$\\frac{2}{100}$", isCorrect: false, rationale: "This is equivalent, but it is not simplified." },
+                    { text: "$\\frac{1}{5}$", isCorrect: false, rationale: "$\\frac{1}{5}$ is equivalent to 0.20." },
+                    { text: "$\\frac{1}{20}$", isCorrect: false, rationale: "$\\frac{1}{20}$ is equivalent to 0.05." }
+                ],
+                hint: "Half of 2 over half of 100!"
+            },
+            {
+                id: 22,
+                tag: "Decimals to Percents",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Think of 0.8 as 0.80, then slide the decimal point two spaces to the right!",
+                question: "Milo completed $0.8$ of his training session. What percentage does this represent?",
+                options: [
+                    { text: "80%", isCorrect: true, rationale: "0.8 is equal to eight tenths or eighty hundredths, which is $80\\%$." },
+                    { text: "8%", isCorrect: false, rationale: "8% is equivalent to $0.08$." },
+                    { text: "0.8%", isCorrect: false, rationale: "0.8% is equal to $0.008$." },
+                    { text: "800%", isCorrect: false, rationale: "800% is equal to eight complete sessions." }
+                ],
+                hint: "Eight tenths is equal to eighty hundredths."
+            },
+            {
+                id: 23,
+                tag: "Fractions to Percents",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "Multiply both top and bottom by 4 to get a denominator of 100!",
+                question: "What is the percent form of the vault code fraction $\\frac{11}{25}$?",
+                options: [
+                    { text: "44%", isCorrect: true, rationale: "$\\frac{11 \\times 4}{25 \\times 4} = \\frac{44}{100}$, which represents $44\\%$." },
+                    { text: "11%", isCorrect: false, rationale: "11% is equal to $\\frac{11}{100}$." },
+                    { text: "22%", isCorrect: false, rationale: "This only multiplies the numerator by 2, ignoring the denominator." },
+                    { text: "55%", isCorrect: false, rationale: "55% is equal to the fraction $\\frac{11}{20}$." }
+                ],
+                hint: "Multiply 11 by 4!"
+            },
+            {
+                id: 24,
+                tag: "Percents to Decimals",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "4 percent means 4 hundredths. A hundredth decimal has two digits after the point!",
+                question: "At the shop, $4\\%$ of puppy collars are brown. What is the decimal representation?",
+                options: [
+                    { text: "0.04", isCorrect: true, rationale: "4% is written as $\\frac{4}{100}$, which translates to the decimal 0.04." },
+                    { text: "0.4", isCorrect: false, rationale: "0.4 represents 40% (four tenths)." },
+                    { text: "4.0", isCorrect: false, rationale: "4.0 represents four wholes (400%)." },
+                    { text: "0.004", isCorrect: false, rationale: "0.004 represents 0.4%." }
+                ],
+                hint: "Include a placeholder zero right after the decimal point."
+            },
+            {
+                id: 25,
+                tag: "Fractions to Percents",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "Convert $\\frac{7}{10}$ to a fraction over 100 by multiplying both parts by 10.",
+                question: "The last dial code is the fraction $\\frac{7}{10}$. Which of these is equivalent?",
+                options: [
+                    { text: "70%", isCorrect: true, rationale: "$\\frac{7}{10} = \\frac{70}{100}$, which is exactly $70\\%$ (or the decimal 0.7)." },
+                    { text: "0.07", isCorrect: false, rationale: "0.07 is equivalent to $\\frac{7}{100}$ (7%)." },
+                    { text: "7%", isCorrect: false, rationale: "7% represents seven hundredths." },
+                    { text: "$\\frac{7}{100}$", isCorrect: false, rationale: "This is ten times smaller than $\\frac{7}{10}$." }
+                ],
+                hint: "Seven tenths is equivalent to seventy hundredths."
+            },
+            {
+                id: 26,
+                tag: "Fractions to Percents",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Multiply both the top and bottom by 2 to get a denominator of 100!",
+                question: "If Kiko has eaten $\\frac{3}{50}$ of the special catnip treats, what percentage has he eaten?",
+                options: [
+                    { text: "6%", isCorrect: true, rationale: "$\\frac{3 \\times 2}{50 \\times 2} = \\frac{6}{100}$, which equals $6\\%$." },
+                    { text: "3%", isCorrect: false, rationale: "3% would be 3 out of 100, which is $\\frac{3}{100}$." },
+                    { text: "30%", isCorrect: false, rationale: "30% would be $\\frac{15}{50}$." },
+                    { text: "12%", isCorrect: false, rationale: "12% is equal to $\\frac{6}{50}$." }
+                ],
+                hint: "Double the numerator 3!"
+            },
+            {
+                id: 27,
+                tag: "Decimals to Percents",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "To change a decimal to a percent, hop the decimal point two steps to the right!",
+                question: "Convert the decimal value $1.25$ into a percentage.",
+                options: [
+                    { text: "125%", isCorrect: true, rationale: "$1.25 \\times 100\\%$ equals $125\\%$. This means one whole and a quarter." },
+                    { text: "12.5%", isCorrect: false, rationale: "12.5% is equivalent to $0.125$." },
+                    { text: "1.25%", isCorrect: false, rationale: "1.25% is equivalent to $0.0125$." },
+                    { text: "1250%", isCorrect: false, rationale: "1250% is equivalent to 12.5 wholes." }
+                ],
+                hint: "Slide the point past the 2 and the 5."
+            },
+            {
+                id: 28,
+                tag: "Percents to Fractions",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Write 88 over 100, then divide both numerator and denominator by their greatest common factor (4).",
+                question: "Simplify the percentage value $88\\%$ into its simplest fractional form.",
+                options: [
+                    { text: "$\\frac{22}{25}$", isCorrect: true, rationale: "$88\\% = \\frac{88}{100}$. Dividing both top and bottom by 4 yields $\\frac{22}{25}$." },
+                    { text: "$\\frac{44}{50}$", isCorrect: false, rationale: "This is equivalent but not fully simplified, as both parts can still be divided by 2." },
+                    { text: "$\\frac{8}{10}$", isCorrect: false, rationale: "$\\frac{8}{10}$ is equivalent to 80%." },
+                    { text: "$\\frac{4}{5}$", isCorrect: false, rationale: "$\\frac{4}{5}$ is equal to 80% as well." }
+                ],
+                hint: "Divide both 88 and 100 by 4!"
+            },
+            {
+                id: 29,
+                tag: "Fractions to Decimals",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "A tricky one! Dividing 1 by 8 gives a three-digit decimal. Think of half of 0.25!",
+                question: "Convert the unit fraction $\\frac{1}{8}$ into its equivalent decimal form.",
+                options: [
+                    { text: "0.125", isCorrect: true, rationale: "Dividing 1 by 8 yields exactly 0.125 (or half of one-quarter: $0.25 \\div 2 = 0.125$)." },
+                    { text: "0.8", isCorrect: false, rationale: "0.8 is equal to $\\frac{8}{10} = \\frac{4}{5}$." },
+                    { text: "0.18", isCorrect: false, rationale: "0.18 is eighteen hundredths." },
+                    { text: "1.8", isCorrect: false, rationale: "1.8 represents one whole and eight tenths." }
+                ],
+                hint: "It is exactly half of 0.25!"
+            },
+            {
+                id: 30,
+                tag: "Mixed Fractions",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Keep the whole number 5 to the left of the decimal, and write half (1/2) as five tenths (.5)!",
+                question: "Convert the mixed fraction $5 \\frac{1}{2}$ into its decimal form.",
+                options: [
+                    { text: "5.5", isCorrect: true, rationale: "The whole number is 5, and the fraction $\\frac{1}{2}$ is 0.5. Together they make 5.5." },
+                    { text: "5.12", isCorrect: false, rationale: "This is a literal combination of numbers instead of a mathematical conversion." },
+                    { text: "5.05", isCorrect: false, rationale: "5.05 is five and five hundredths ($5 \\frac{5}{100}$)." },
+                    { text: "0.55", isCorrect: false, rationale: "This is less than one whole." }
+                ],
+                hint: "Five whole treats plus half of a treat."
+            },
+            {
+                id: 31,
+                tag: "Decimals to Fractions",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "Write 36 over 100, then divide both numbers by their greatest common factor (4).",
+                question: "Convert the decimal value $0.36$ into its simplest equivalent fraction.",
+                options: [
+                    { text: "$\\frac{9}{25}$", isCorrect: true, rationale: "$0.36 = \\frac{36}{100}$. Dividing both top and bottom by 4 gives the simplest form: $\\frac{9}{25}$." },
+                    { text: "$\\frac{18}{50}$", isCorrect: false, rationale: "This is correct, but can be simplified further by dividing by 2." },
+                    { text: "$\\frac{36}{10}$", isCorrect: false, rationale: "$\\frac{36}{10}$ is equal to 3.6." },
+                    { text: "$\\frac{3}{6}$", isCorrect: false, rationale: "$\\frac{3}{6}$ simplifies to $\\frac{1}{2}$, which is 0.5." }
+                ],
+                hint: "Divide both 36 and 100 by 4!"
+            },
+            {
+                id: 32,
+                tag: "Percents to Decimals",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Slide the decimal point two spaces to the left to go from percent to decimal!",
+                question: "The coupon lists a $2.5\\%$ bonus. Convert this percentage into a decimal.",
+                options: [
+                    { text: "0.025", isCorrect: true, rationale: "$2.5\\% = \\frac{2.5}{100}$. Moving the decimal point two spaces to the left gives 0.025." },
+                    { text: "0.25", isCorrect: false, rationale: "0.25 is equivalent to 25%." },
+                    { text: "2.5", isCorrect: false, rationale: "2.5 is equivalent to 250%." },
+                    { text: "0.0025", isCorrect: false, rationale: "0.0025 is equivalent to 0.25%." }
+                ],
+                hint: "Insert a zero placeholder directly after the decimal point!"
+            },
+            {
+                id: 33,
+                tag: "Fractions to Decimals",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "Multiply both the top and bottom by 5 to turn the denominator into 100!",
+                question: "Convert the fraction $\\frac{18}{20}$ into its decimal form.",
+                options: [
+                    { text: "0.9", isCorrect: true, rationale: "Multiply both top and bottom by 5 to get $\\frac{90}{100}$, which is written as 0.90 or 0.9." },
+                    { text: "0.18", isCorrect: false, rationale: "0.18 is equivalent to $\\frac{18}{100}$." },
+                    { text: "1.8", isCorrect: false, rationale: "1.8 represents eighteen tenths." },
+                    { text: "0.45", isCorrect: false, rationale: "0.45 is equivalent to $\\frac{9}{20}$." }
+                ],
+                hint: "This is very close to one whole, exactly nine-tenths!"
+            },
+            {
+                id: 34,
+                tag: "Decimals to Percents",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Hop the decimal point two steps to the right to reach the percentage form!",
+                question: "A kitten food label displays a moisture level of $0.92$. Express this as a percent.",
+                options: [
+                    { text: "92%", isCorrect: true, rationale: "0.92 means ninety-two hundredths, which translates directly to $92\\%$." },
+                    { text: "9.2%", isCorrect: false, rationale: "9.2% is equivalent to the decimal 0.092." },
+                    { text: "0.92%", isCorrect: false, rationale: "0.92% represents a very small decimal, 0.0092." },
+                    { text: "920%", isCorrect: false, rationale: "920% stands for nine and a fifth wholes." }
+                ],
+                hint: "Ninety-two parts out of one hundred."
+            },
+            {
+                id: 35,
+                tag: "Percents to Mixed Fractions",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "250% means 250 out of 100. That's 2 wholes and 50/100 remaining. Simplify that fraction!",
+                question: "Convert the percentage $250\\%$ into its simplest mixed fraction form.",
+                options: [
+                    { text: "$2 \\frac{1}{2}$", isCorrect: true, rationale: "$250\\% = \\frac{250}{100} = 2 \\frac{50}{100}$. Simplifying the fractional part yields $2 \\frac{1}{2}$." },
+                    { text: "$2 \\frac{1}{4}$", isCorrect: false, rationale: "This represents 225%, not 250%." },
+                    { text: "$\\frac{25}{100}$", isCorrect: false, rationale: "This is 25%, which is ten times smaller." },
+                    { text: "$25 \\frac{1}{2}$", isCorrect: false, rationale: "This represents 2550%." }
+                ],
+                hint: "Two wholes and one half!"
+            },
+            {
+                id: 36,
+                tag: "Fractions to Percents",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Since the denominator is already 100, the numerator is your percentage!",
+                question: "Convert the fraction $\\frac{17}{100}$ into its percent equivalent.",
+                options: [
+                    { text: "17%", isCorrect: true, rationale: "A fraction out of one hundred is directly equivalent to that percentage: $\\frac{17}{100} = 17\\%$." },
+                    { text: "1.7%", isCorrect: false, rationale: "1.7% is equivalent to $\\frac{17}{1000}$." },
+                    { text: "170%", isCorrect: false, rationale: "170% represents one and seven-tenths wholes." },
+                    { text: "0.17%", isCorrect: false, rationale: "This is less than one percent." }
+                ],
+                hint: "Seventeen parts per hundred."
+            },
+            {
+                id: 37,
+                tag: "Decimals to Percents",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "Move the decimal point two spaces to the right, even if it starts with multiple zeros!",
+                question: "What is the percentage form of the decimal $0.005$?",
+                options: [
+                    { text: "0.5%", isCorrect: true, rationale: "Moving the decimal point two spaces to the right gives exactly $0.5\\%$ (half of a percent)." },
+                    { text: "5%", isCorrect: false, rationale: "5% is equivalent to the decimal 0.05." },
+                    { text: "50%", isCorrect: false, rationale: "50% is equivalent to the decimal 0.5." },
+                    { text: "0.05%", isCorrect: false, rationale: "This is ten times smaller." }
+                ],
+                hint: "It's less than one percent!"
+            },
+            {
+                id: 38,
+                tag: "Mixed Fractions",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Keep the whole number 4 to the left of the decimal, and convert one-quarter (1/4) to 0.25!",
+                question: "Convert the mixed fraction $4 \\frac{1}{4}$ into its decimal form.",
+                options: [
+                    { text: "4.25", isCorrect: true, rationale: "The whole number is 4, and $\\frac{1}{4}$ converts to 0.25. Together they are written as 4.25." },
+                    { text: "4.14", isCorrect: false, rationale: "This simply concatenates the numbers instead of converting the fraction." },
+                    { text: "4.5", isCorrect: false, rationale: "4.5 represents four and a half ($4 \\frac{1}{2}$)." },
+                    { text: "0.425", isCorrect: false, rationale: "This value is less than one." }
+                ],
+                hint: "Four wholes and twenty-five hundredths."
+            },
+            {
+                id: 39,
+                tag: "Percents to Fractions",
+                mascot: "Kiko",
+                avatar: "🐱",
+                clue: "Write 12 over 100, then divide both parts by their greatest common factor (4).",
+                question: "Simplify the percentage $12\\%$ into its simplest equivalent fraction.",
+                options: [
+                    { text: "$\\frac{3}{25}$", isCorrect: true, rationale: "$12\\% = \\frac{12}{100}$. Dividing both top and bottom by 4 gives $\\frac{3}{25}$." },
+                    { text: "$\\frac{6}{50}$", isCorrect: false, rationale: "This is correct but can be simplified further by dividing by 2." },
+                    { text: "$\\frac{12}{10}$", isCorrect: false, rationale: "$\\frac{12}{10}$ is equal to 1.2." },
+                    { text: "$\\frac{1}{12}$", isCorrect: false, rationale: "$\\frac{1}{12}$ is approximately 8.3%." }
+                ],
+                hint: "Divide both 12 and 100 by 4!"
+            },
+            {
+                id: 40,
+                tag: "Fractions to Decimals",
+                mascot: "Milo",
+                avatar: "🐶",
+                clue: "Multiply both the top and bottom by 4 to get a denominator of 100!",
+                question: "Convert the fraction $\\frac{19}{25}$ into its equivalent decimal form.",
+                options: [
+                    { text: "0.76", isCorrect: true, rationale: "$\\frac{19 \\times 4}{25 \\times 4} = \\frac{76}{100}$, which is written as 0.76." },
+                    { text: "0.19", isCorrect: false, rationale: "0.19 is equal to $\\frac{19}{100}$." },
+                    { text: "0.95", isCorrect: false, rationale: "0.95 is equivalent to $\\frac{19}{20}$." },
+                    { text: "1.9", isCorrect: false, rationale: "1.9 represents nineteen tenths." }
+                ],
+                hint: "Multiply 19 by 4!"
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let cookies = 0;
+
+        // Web Audio API Synthesizer Sound Engine
+        let audioCtx = null;
+        function playSound(type) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.12); // A5
+                    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.22);
+                } else if (type === 'wrong') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, audioCtx.currentTime); // A3
+                    osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.18); // B2
+                    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.22);
+                } else if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.08);
+                }
+            } catch (e) {
+                console.log("AudioContext is not supported/active on this browser yet.");
+            }
+        }
+
+        function startQuiz() {
+            playSound('click');
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("play-screen").classList.remove("hidden");
+            
+            // Randomly shuffle options for every question in the database to prevent clustering
+            QUESTIONS_DB.forEach(q => {
+                shuffleArray(q.options);
+            });
+
+            currentQuestionIdx = 0;
+            score = 0;
+            cookies = 0;
+            
+            document.getElementById("score-val").innerText = score;
+            document.getElementById("cookie-count").innerText = cookies;
+
+            loadQuestion();
+        }
+
+        // Standard Fisher-Yates array shuffling logic
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function loadQuestion() {
+            const q = QUESTIONS_DB[currentQuestionIdx];
+            
+            // Sync tags & labels
+            document.getElementById("question-index-label").innerText = `Question ${currentQuestionIdx + 1} of 40`;
+            document.getElementById("concept-tag-label").innerText = q.tag;
+            
+            // Sync mascot
+            document.getElementById("mascot-avatar").innerText = q.avatar;
+            document.getElementById("mascot-name").innerText = `Agent ${q.mascot}`;
+            document.getElementById("mascot-clue-text").innerText = `"${q.clue}"`;
+
+            // Inject Question Math
+            document.getElementById("question-text").innerHTML = q.question;
+            
+            // Clear feedback rationale & hint
+            const rationaleBox = document.getElementById("rationale-box");
+            rationaleBox.classList.add("hidden");
+            rationaleBox.innerHTML = "";
+            
+            const hintBubble = document.getElementById("hint-bubble");
+            hintBubble.classList.add("hidden");
+            hintBubble.innerText = "";
+            document.getElementById("hint-btn").disabled = false;
+
+            // Generate Option Buttons dynamically
+            const optionsGrid = document.getElementById("options-grid");
+            optionsGrid.innerHTML = "";
+            
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "py-3.5 px-5 border-2 border-slate-200 rounded-xl text-sm font-semibold text-left hover:bg-paw-pastelPink/30 hover:border-paw-coral/40 transition duration-200 w-full";
+                btn.innerHTML = opt.text;
+                btn.onclick = () => selectOption(idx);
+                optionsGrid.appendChild(btn);
+            });
+
+            // Update Progress Bar
+            const percentProgress = ((currentQuestionIdx) / QUESTIONS_DB.length) * 100;
+            document.getElementById("quiz-progress-bar").style.width = `${percentProgress}%`;
+
+            // Disable Next Button until answer selected
+            const nextBtn = document.getElementById("next-question-btn");
+            nextBtn.disabled = true;
+            nextBtn.className = "bg-slate-100 text-slate-300 font-brand py-3 px-8 rounded-2xl cursor-not-allowed flex items-center gap-2";
+
+            // Trigger KaTeX compilation
+            renderMathInElement(document.getElementById("quiz-main-card"), {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ],
+                throwOnError: false
+            });
+        }
+
+        function toggleHint() {
+            playSound('click');
+            const q = QUESTIONS_DB[currentQuestionIdx];
+            const hintBubble = document.getElementById("hint-bubble");
+            hintBubble.classList.toggle("hidden");
+            hintBubble.innerText = q.hint;
+        }
+
+        function selectOption(selectedIdx) {
+            const q = QUESTIONS_DB[currentQuestionIdx];
+            const optionsGrid = document.getElementById("options-grid");
+            const buttons = optionsGrid.getElementsByTagName("button");
+            const selectedOpt = q.options[selectedIdx];
+            
+            // Lock all options
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].disabled = true;
+                if (i === selectedIdx) {
+                    if (selectedOpt.isCorrect) {
+                        buttons[i].className = "py-3.5 px-5 border-2 border-emerald-500 bg-paw-mint rounded-xl text-sm font-bold text-left text-emerald-900 w-full";
+                    } else {
+                        buttons[i].className = "py-3.5 px-5 border-2 border-red-400 bg-paw-pastelPink rounded-xl text-sm font-bold text-left text-red-900 w-full";
+                    }
+                } else {
+                    // Highlight the actual correct answer in soft green
+                    if (q.options[i].isCorrect) {
+                        buttons[i].className = "py-3.5 px-5 border-2 border-emerald-300 bg-emerald-50/50 rounded-xl text-sm font-semibold text-left text-emerald-800 w-full";
+                    } else {
+                        buttons[i].className = "py-3.5 px-5 border border-slate-100 rounded-xl text-sm font-medium text-left text-slate-300 w-full cursor-not-allowed";
+                    }
+                }
+            }
+
+            // Play correct / wrong sounds and allocate score
+            const rationaleBox = document.getElementById("rationale-box");
+            rationaleBox.classList.remove("hidden");
+            
+            if (selectedOpt.isCorrect) {
+                playSound('correct');
+                score += 10;
+                cookies += 1;
+                document.getElementById("score-val").innerText = score;
+                document.getElementById("cookie-count").innerText = cookies;
+                
+                rationaleBox.className = "p-4 rounded-2xl text-sm font-bold bg-paw-mint text-emerald-800 border border-emerald-300 mt-4 animate-bounce";
+                rationaleBox.innerHTML = `🎉 Amazing Job! (+10 Score, +1 Cookie Treat)<br><span class="font-normal text-xs text-emerald-700 block mt-1">${selectedOpt.rationale}</span>`;
+            } else {
+                playSound('wrong');
+                rationaleBox.className = "p-4 rounded-2xl text-sm font-bold bg-paw-pastelPink text-red-800 border border-red-200 mt-4";
+                rationaleBox.innerHTML = `❌ Incorrect Combination Clicked!<br><span class="font-normal text-xs text-red-700 block mt-1">${selectedOpt.rationale}</span>`;
+            }
+
+            // Disable Hint
+            document.getElementById("hint-btn").disabled = true;
+
+            // Enable Next Button
+            const nextBtn = document.getElementById("next-question-btn");
+            nextBtn.disabled = false;
+            nextBtn.className = "bg-paw-coral hover:bg-orange-600 text-white font-brand py-3 px-8 rounded-2xl shadow-md transition duration-200 flex items-center gap-2";
+            
+            // Re-render Math inside rationale feedback if any
+            renderMathInElement(rationaleBox, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ],
+                throwOnError: false
+            });
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            currentQuestionIdx++;
+            if (currentQuestionIdx < QUESTIONS_DB.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById("play-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.remove("hidden");
+            
+            // Sync Result displays
+            document.getElementById("final-score").innerText = `${score}/400`;
+            document.getElementById("final-cookies").innerText = `${cookies} Cookies`;
+            
+            const accuracy = Math.round((cookies / QUESTIONS_DB.length) * 100);
+            document.getElementById("final-accuracy").innerText = `${accuracy}%`;
+            
+            // Update Progress Bar to 100%
+            document.getElementById("quiz-progress-bar").style.width = `100%`;
+        }
+
+        function resetQuiz() {
+            playSound('click');
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById("start-screen").classList.remove("hidden");
+        }
+
+        window.printQuizCertificate = function() {
+            const studentName = document.getElementById('student-name-input').value.trim() || "[Elite Detective]";
+            const printWin = window.open('', '', 'height=500,width=800');
+            
+            printWin.document.write('<html><head><title>Math Paw-some Detective Certificate</title>');
+            printWin.document.write('<style>');
+            printWin.document.write('@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Quicksand:wght@700&display=swap");');
+            printWin.document.write('body { font-family: "Quicksand", sans-serif; background-color: #FFF0F5; color: #1A237E; display: flex; justify-content: center; align-items: center; height: 95vh; margin: 0; }');
+            printWin.document.write('.box { border: 8px double #FF7F50; padding: 40px; text-align: center; max-width: 600px; background-color: #FFFDD0; border-radius: 30px; box-shadow: 0 10px 25px rgba(255,127,80,0.15); }');
+            printWin.document.write('h1 { font-size: 26px; color: #1A237E; margin-bottom: 5px; text-transform: uppercase; font-family: "Fredoka", sans-serif; }');
+            printWin.document.write('.name { font-family: "Fredoka", sans-serif; font-size: 26px; color: #FF7F50; border-bottom: 3px dashed #FF7F50; display: inline-block; padding: 5px 25px; margin: 20px 0; }');
+            printWin.document.write('.text { font-size: 13px; line-height: 1.6; margin-bottom: 30px; color: #37474F; }');
+            printWin.document.write('.footer { display: flex; justify-content: space-between; font-size: 11px; color: #1A237E; font-weight: bold; }');
+            printWin.document.write('</style></head><body>');
+            printWin.document.write('<div class="box">');
+            printWin.document.write('<h1>🏅 MATH PAW-SOME DETECTIVE AWARD 🏅</h1>');
+            printWin.document.write('<p style="font-size: 11px; font-weight: bold; text-transform: uppercase; color: #FF7F50; letter-spacing: 1px;">This Honorary Certificate is Awarded to:</p>');
+            printWin.document.write('<div class="name">' + studentName + '</div>');
+            printWin.document.write('<p class="text">For outstanding mathematical strategy and focus in solving <b>40 critical conversion codes</b> (Fractions, Decimals, & Percents) to safely secure the grand treats vault!</p>');
+            printWin.document.write('<div class="footer"><div><p>Shelter Directors,</p><br><b>Milo & Kiko 🐶🐱</b></div><div><p>Your Mission Score,</p><br><b>' + score + '/400 Points 🏆</b></div></div>');
+            printWin.document.write('</div>');
+            printWin.document.write('</body></html>');
+            
+            printWin.document.close();
+            printWin.focus();
+            setTimeout(() => {
+                printWin.print();
+            }, 250);
+        };
+    </script>
+</body>
+</html>
